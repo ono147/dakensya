@@ -4,16 +4,11 @@
 
 ## ブラウザで開く（インストール不要）
 
-Node.js の導入やコマンド操作なしで、ブラウザのリンクから使えます。
-最新の公開URLは [Pull Request #1](https://github.com/ono147/dakensya/pull/1) に記載しています。
+Node.js の導入やコマンド操作なしで、次のリンクをブラウザで開いて使えます。
 
-開発者向けに、このPCで動かす場合:
+https://rawcdn.githack.com/ono147/dakensya/028d6a739073d99b0bb6c0903606e8954a2f8e5a/docs/index.html
 
-```bash
-npm install
-npm run dev
-```
-
+## できること
 
 - 画像を上、議論メモと課題・解決欄を下に置いたワークショップ画面
 - サンプル現場画像からすぐ開始
@@ -23,7 +18,7 @@ npm run dev
 - セッション内容をブラウザへ自動保存
 - 印刷 / PDF 出力
 
-## 使い方
+## このPCで開発する場合
 
 ```bash
 npm install
@@ -32,11 +27,10 @@ npm run dev
 
 ブラウザで表示された URL を開き、サンプル場面を選ぶか「空のセッションを始める」から開始します。
 
-本番向けにビルドする場合:
+静的ファイルを `docs/` に書き出す場合:
 
 ```bash
-npm run build
-npm run preview
+npm run build:docs
 ```
 
 ## 画像生成について
