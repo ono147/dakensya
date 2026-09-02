@@ -31,11 +31,11 @@ export function SessionHome({
     <main className="page">
       <section className="hero-card">
         <div>
-          <p className="kicker">KIKEN YOCHI TRAINING</p>
-          <h2>画像を見て、怪しい点を議論する</h2>
+          <p className="kicker">PC OPERATIONS KYT</p>
+          <h2>デスクの画面を見て、危うい点を議論する</h2>
           <p>
-            オペレーションの現場写真をチームで観察し、「何が危ないか」「どう防ぐか」を書き残すためのKYTボードです。
-            サンプル画像ですぐ始められるほか、生成AIでオリジナルの場面も作れます。
+            PCで本番作業をしているとき、情報漏洩・誤操作・転倒・感電などが起きないかをチームで見つけるKYTボードです。
+            デスク、監視席、会議室、在宅のサンプルからすぐ始められるほか、生成AIで自部署の場面も作れます。
           </p>
           <div className="hero-actions">
             <button className="btn primary" type="button" onClick={onCreate}>
@@ -48,7 +48,7 @@ export function SessionHome({
             <span className="round-no">1</span>
             <div>
               <strong>現状把握</strong>
-              <div className="muted">どんな危険が潜んでいるか</div>
+              <div className="muted">画面・配線・帳票に何が潜んでいるか</div>
             </div>
           </li>
           <li>

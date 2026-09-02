@@ -68,7 +68,7 @@ export function HazardPanel({
                   <textarea
                     rows={2}
                     value={item.issue}
-                    placeholder="例: 通路にケーブルが横断している"
+                    placeholder="例: 離席中も本番画面がロックされていない"
                     onChange={(event) => update(item.id, { issue: event.target.value })}
                   />
                 </div>
@@ -77,7 +77,7 @@ export function HazardPanel({
                   <textarea
                     rows={2}
                     value={item.solution}
-                    placeholder="例: 配線カバーを敷き、定期巡回で確認する"
+                    placeholder="例: 離席時は必ず画面ロックし、自動ロックを5分にする"
                     onChange={(event) => update(item.id, { solution: event.target.value })}
                   />
                 </div>

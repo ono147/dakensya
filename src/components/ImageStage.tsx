@@ -107,9 +107,9 @@ export function ImageStage({
         ) : (
           <div className="image-placeholder">
             <div>
-              <h3>現場の画像を置きましょう</h3>
+              <h3>作業画面の画像を置きましょう</h3>
               <p>
-                ファイルをアップロードするか、生成AIで「怪しい点が潜む場面」を作ってください。
+                デスクや会議室の写真をアップロードするか、生成AIでPC本番作業の場面を作ってください。
               </p>
             </div>
           </div>

@@ -140,7 +140,7 @@ export default function App() {
           </div>
           <div>
             <h1>危険予知トレーニング</h1>
-            <p>オペレーションチーム向けワークショップ</p>
+            <p>PC本番作業向けワークショップ</p>
           </div>
         </div>
         <div className="topbar-actions">
@@ -227,7 +227,7 @@ export default function App() {
             hint={
               active.image.kind === "sample"
                 ? getSample(active.image.sampleId)?.hint
-                : active.imagePrompt
+                : "生成画像の中から、画面・配線・帳票・飲み物など危うい点を探しましょう。"
             }
             onToggleMarkMode={() => setMarkMode((value) => !value)}
             onSelectPin={setSelectedPinId}
