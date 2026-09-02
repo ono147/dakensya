@@ -182,7 +182,7 @@ export async function polishPrompt(brief: string): Promise<string> {
           { role: "user", content: brief },
         ],
       }),
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(8_000),
     });
     if (!response.ok) return brief;
     const text = (await response.text()).trim().replace(/^["']|["']$/g, "");
@@ -215,7 +215,7 @@ function imageUrl(prompt: string, model: string, seed: number): string {
   return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?${params}`;
 }
 
-async function fetchGeneratedImage(prompt: string, model: string): Promise<string> {
+async function fetchPollinationsImage(prompt: string, model: string): Promise<string> {
   const seed = Math.floor(Math.random() * 1_000_000_000);
   const url = imageUrl(prompt, model, seed);
   const response = await fetch(url, { signal: AbortSignal.timeout(90_000) });
@@ -229,24 +229,51 @@ async function fetchGeneratedImage(prompt: string, model: string): Promise<strin
   return blobToDataUrl(blob);
 }
 
-export async function generateSceneImage(
-  prompt: string,
-  quality: ImageQuality,
-): Promise<string> {
-  const models = quality === "quality" ? ["gptimage", "flux"] : ["flux"];
+async function toDataUrl(result: HTMLImageElement | string): Promise<string> {
+  const src = typeof result === "string" ? result : result.src;
+  if (src.startsWith("data:")) return src;
+  const response = await fetch(src);
+  if (!response.ok) {
+    throw new Error("生成画像の取得に失敗しました");
+  }
+  return blobToDataUrl(await response.blob());
+}
+
+async function generateWithPuter(prompt: string, quality: ImageQuality): Promise<string> {
+  const puter = window.puter;
+  if (!puter?.ai?.txt2img) {
+    throw new Error("画像生成ライブラリを読み込めませんでした");
+  }
+  const models =
+    quality === "quality"
+      ? ["black-forest-labs/flux-1.1-pro", "black-forest-labs/flux-schnell"]
+      : ["black-forest-labs/flux-schnell"];
   let lastError: unknown;
   for (const model of models) {
     try {
-      return await fetchGeneratedImage(prompt, model);
+      const result = await puter.ai.txt2img(prompt, {
+        model,
+        ratio: { w: 16, h: 9 },
+        output_quality: quality === "quality" ? 90 : 75,
+        output_megapixels: quality === "quality" ? "1" : "0.5",
+      });
+      return await toDataUrl(result);
     } catch (error) {
       lastError = error;
     }
   }
-  if (lastError instanceof Error && lastError.message.startsWith("画像")) {
-    throw lastError;
+  throw lastError instanceof Error ? lastError : new Error("画像生成に失敗しました");
+}
+
+export async function generateSceneImage(
+  prompt: string,
+  quality: ImageQuality,
+): Promise<string> {
+  try {
+    return await generateWithPuter(prompt, quality);
+  } catch {
+    return fetchPollinationsImage(prompt, quality === "quality" ? "gptimage" : "flux");
   }
-  const seed = Math.floor(Math.random() * 1_000_000_000);
-  return imageUrl(prompt, models[0], seed);
 }
 
 export async function generateSceneCandidates(

@@ -4,11 +4,7 @@ PCの前で本番作業をする人向けの危険予知トレーニング（KYT
 
 ## ブラウザで開く（インストール不要）
 
-Node.js の導入やコマンド操作なしで、次のリンクをブラウザで開いて使えます。
-
-https://rawcdn.githack.com/ono147/dakensya/028d6a739073d99b0bb6c0903606e8954a2f8e5a/docs/index.html
-
-（更新後のURLは Pull Request の説明にも記載します）
+Node.js の導入やコマンド操作なしで開けます。最新の公開URLは [Pull Request #1](https://github.com/ono147/dakensya/pull/1) にあります。
 
 ## できること
 
@@ -37,11 +33,11 @@ npm run build:docs
 
 ## 画像生成について
 
-AI画像生成は [Pollinations](https://pollinations.ai/) を使います。APIキーは不要です。
+AI画像生成は APIキー不要です。高精細は [Puter.js](https://developer.puter.com/) 経由の FLUX、予備として [Pollinations](https://pollinations.ai/) を使います。初回のみ生成サービスの確認画面が出ることがあります。
 
 1. 場面と危険を日本語の選択肢から選ぶ
-2. テキストモデルで写真用プロンプトを磨く
-3. 高精細モデルで2案を生成し、採用する画像を選ぶ
+2. 写真用プロンプトを自動で組み立てて磨く
+3. FLUX で2案を生成し、採用する画像を選ぶ
 
 危険ポイントは画像に書き込まず、チームで探すための写真になるようプロンプトを組み立てています。
 

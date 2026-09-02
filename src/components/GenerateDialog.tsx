@@ -76,7 +76,7 @@ export function GenerateDialog({ onClose, onGenerated }: Props) {
       >
         <h2 id="generate-title">PC作業のKYT画像をつくる</h2>
         <p className="muted">
-          デスクや会議室など、本番作業の場面を選ぶと、危険がラベルされていない議論用写真を2案生成します。
+          デスクや会議室など、本番作業の場面を選ぶと、FLUX系モデルで議論用写真を2案生成します。危険はラベルしません。初回のみ、画像生成サービスの確認画面が出ることがあります。
         </p>
 
         <div className="field" style={{ marginTop: 16 }}>
