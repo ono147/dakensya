@@ -4,7 +4,13 @@ PCの前で本番作業をする人向けの危険予知トレーニング（KYT
 
 ## ブラウザで開く（インストール不要）
 
-Node.js の導入やコマンド操作なしで開けます。最新の公開URLは [Pull Request #1](https://github.com/ono147/dakensya/pull/1) にあります。
+Node.js の導入やコマンド操作なしで、次のリンクをブラウザで開いて使えます。
+
+https://rawcdn.githack.com/ono147/dakensya/9f890f84b8c1e8ec04c5485efa12fb5c0cde5cd2/docs/index.html
+
+同じ内容の固定リンク:
+
+https://raw.githack.com/ono147/dakensya/kyt-live/docs/index.html
 
 ## できること
 
